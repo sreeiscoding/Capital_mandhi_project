@@ -1,0 +1,1057 @@
+﻿<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capital Mandi House</title>
+  <meta name="description" content="Capital Mandi House - a modern, luxury destination for true Mandi lovers." />
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap");
+
+    :root {
+      --bg: #0b0f14;
+      --bg-2: #0f1621;
+      --glass: rgba(255, 255, 255, 0.06);
+      --glass-strong: rgba(255, 255, 255, 0.12);
+      --text: #e8eef7;
+      --muted: #98a3b3;
+      --accent: #d5a253;
+      --accent-2: #0b0f14;
+      --shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 10px;
+      --maxw: 1200px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Poppins", system-ui, -apple-system, sans-serif;
+      font-weight: 400;
+      color: var(--text);
+      background: radial-gradient(1200px 800px at 15% -10%, rgba(213, 162, 83, 0.16), transparent 55%),
+                  radial-gradient(1000px 700px at 110% 10%, rgba(11, 15, 20, 0.6), transparent 55%),
+                  linear-gradient(180deg, #0b0f14, #0c121a 40%, #0a0d12 100%);
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: "Playfair Display", serif;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      line-height: 1.15;
+    }
+
+    p {
+      line-height: 1.85;
+    }
+
+    .icon {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .icon-fill {
+      fill: currentColor;
+      stroke: none;
+    }
+
+    .icon-wrap {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: rgba(213, 162, 83, 0.12);
+      border: 1px solid rgba(213, 162, 83, 0.35);
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .icon-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .muted-icon {
+      color: var(--muted);
+    }
+
+    .btn .icon {
+      width: 16px;
+      height: 16px;
+    }
+
+    .quote .icon-wrap {
+      width: 40px;
+      height: 40px;
+      margin-bottom: 12px;
+      background: rgba(213, 162, 83, 0.08);
+    }
+
+    .container {
+      width: min(100%, var(--maxw));
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(14px);
+      background: rgba(9, 12, 17, 0.72);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0;
+      gap: 16px;
+    }
+
+    .brand {
+      font-family: "Playfair Display", serif;
+      font-size: 1.4rem;
+      letter-spacing: 1px;
+      color: #f3e6cf;
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      position: relative;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-cta .btn {
+      padding: 10px 18px;
+      font-size: 0.9rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 600;
+      font-size: 0.95rem;
+      line-height: 1;
+      white-space: nowrap;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, rgba(213, 162, 83, 0.95), rgba(11, 15, 20, 0.95));
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background-clip: padding-box;
+      overflow: hidden;
+      box-shadow: 0 15px 35px rgba(213, 162, 83, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 38px rgba(213, 162, 83, 0.35);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text);
+    }
+
+    .btn-ghost:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 1.4rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 120px 0 80px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: var(--glass);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 22px;
+    }
+
+    .hero-title {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2.6rem, 5vw, 4.2rem);
+      line-height: 1.1;
+      margin-bottom: 26px;
+    }
+
+    .hero-title span {
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-text {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-actions .btn {
+      padding: 10px 18px;
+      font-size: 0.9rem;
+    }
+
+    @media (min-width: 901px) {
+      .hero-actions {
+        flex-wrap: nowrap;
+      }
+    }
+
+    .hero-card {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+      padding: 26px;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(500px 180px at 30% -10%, rgba(213, 162, 83, 0.2), transparent 60%);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .hero-card h4 {
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+    }
+
+    .hero-card p {
+      color: var(--muted);
+      margin-bottom: 26px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .stat {
+      background: rgba(10, 14, 20, 0.6);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      text-align: center;
+    }
+
+    .stat h3 {
+      font-size: 1.4rem;
+      color: var(--accent);
+    }
+
+    .stat span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Section */
+    section {
+      padding: 90px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .section-title {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      max-width: 520px;
+    }
+
+    .glass-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .glass-card {
+      background: var(--glass);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: transform 0.25s ease, border 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255, 255, 255, 0.25);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .glass-card h4 {
+      margin-bottom: 12px;
+    }
+
+    .glass-card p {
+      color: var(--muted);
+    }
+
+    /* Services */
+    .pricing {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .price-card {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.04));
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 26px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .price-card .icon-wrap {
+      margin-left: 0;
+      margin-right: auto;
+    }
+
+    .price-card.featured {
+      border-color: rgba(213, 162, 83, 0.6);
+      box-shadow: 0 30px 60px rgba(213, 162, 83, 0.2);
+    }
+
+    .price-card h3 {
+      margin-bottom: 10px;
+    }
+
+    .price {
+      font-size: 2rem;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .price-card ul {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin: 16px 0 24px;
+    }
+
+    .price-card li {
+      color: var(--muted);
+    }
+
+    /* Testimonials */
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .quote {
+      background: rgba(12, 17, 24, 0.85);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .quote p {
+      color: var(--muted);
+      margin-bottom: 26px;
+    }
+
+    .quote span {
+      font-size: 0.9rem;
+      color: var(--accent);
+    }
+
+    .quote .icon-wrap {
+      margin-left: 0;
+      margin-right: auto;
+    }
+
+    /* CTA */
+    .cta {
+      background: linear-gradient(135deg, rgba(213, 162, 83, 0.18), rgba(11, 15, 20, 0.55));
+      border-radius: var(--radius-lg);
+      padding: 60px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .cta .hero-actions {
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .cta .btn {
+      max-width: 100%;
+    }
+
+    @media (min-width: 901px) {
+      .cta .hero-actions {
+        flex-wrap: nowrap;
+      }
+
+      .cta .btn {
+        padding: 10px 16px;
+        font-size: 0.9rem;
+      }
+    }
+
+    .cta h2 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 16px;
+    }
+
+    .cta p {
+      color: var(--muted);
+      margin-bottom: 26px;
+    }
+
+    /* Footer */
+    footer {
+      padding: 50px 0 40px;
+      color: var(--muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+    }
+
+    .footer-grid h4 {
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    /* Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .nav-inner {
+        padding: 16px 10px;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 68px;
+        right: 20px;
+        flex-direction: column;
+        background: rgba(10, 14, 20, 0.95);
+        padding: 18px;
+        border-radius: var(--radius-md);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        display: none;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .nav-cta {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 90px;
+      }
+
+      .hero-actions .btn {
+        padding: 12px 22px;
+        font-size: 0.95rem;
+      }
+
+      .hero-grid {
+        text-align: left;
+      }
+
+      .hero-text {
+        font-size: 1rem;
+      }
+
+      .section-head {
+        text-align: left;
+      }
+
+      .section-sub {
+        font-size: 0.98rem;
+      }
+
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .cta {
+        padding: 40px 24px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.98rem;
+      }
+
+      .brand {
+        font-size: 1.15rem;
+      }
+
+      .hero-title {
+        font-size: clamp(2.2rem, 8vw, 3rem);
+      }
+
+      .section-title {
+        font-size: clamp(1.8rem, 7vw, 2.4rem);
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .hero-grid,
+      .section-head,
+      .cta,
+      .footer-grid {
+        text-align: center;
+      }
+
+      .hero-badge,
+      .icon-row,
+      .icon-wrap {
+        justify-content: center;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .price-card .icon-wrap {
+        margin-left: 0;
+        margin-right: auto;
+      }
+
+      .hero-card,
+      .glass-card,
+      .price-card,
+      .quote {
+        text-align: left;
+      }
+
+      .glass-card h4 {
+        text-align: center;
+      }
+
+      .glass-card p {
+        text-align: center;
+      }
+
+      .hero-card h4,
+      .hero-card p {
+        text-align: center;
+      }
+
+      .quote .icon-wrap {
+        margin-left: 0;
+        margin-right: auto;
+      }
+
+      .quote span {
+        display: block;
+        text-align: right;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand">Capital Mandi House</a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Menu</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#contact">Reserve</a>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn btn-ghost" href="#contact">Book Table</a>
+        <a class="btn btn-primary" href="#pricing">View Menu</a>
+      </div>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 6h16"/>
+          <path d="M4 12h16"/>
+          <path d="M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <div class="container hero-grid">
+      <div class="reveal">
+        <span class="hero-badge">
+          <svg class="icon muted-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3l2.5 5 5.5.5-4.2 3.6 1.3 5.4-5.1-3-5.1 3 1.3-5.4L4 8.5l5.5-.5L12 3Z"/>
+          </svg>
+          Luxury Mandi Lounge - Since 2012
+        </span>
+        <h1 class="hero-title">The Capital's <span>finest Mandi</span> experience.</h1>
+        <p class="hero-text">
+          Capital Mandi House brings heritage flavors into a modern, immersive dining lounge.
+          Crafted for true mandi lovers - warm smoke, saffron rice, and premium cuts.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">Reserve a Table</a>
+          <a class="btn btn-ghost" href="#about">Explore Our Story</a>
+        </div>
+      </div>
+      <div class="hero-card reveal">
+        <div class="icon-wrap">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 8l4 4 4-6 4 6 4-4v10H4z"/>
+            <path d="M4 18h16"/>
+          </svg>
+        </div>
+        <h4>Signature Experiences</h4>
+        <p>Private majlis, chef-tasting mandi flights, and curated family feasts.</p>
+        <div class="hero-stats">
+          <div class="stat">
+            <h3 data-count="4.9" data-decimals="1">0.0</h3>
+            <span>Guest Rating</span>
+          </div>
+          <div class="stat">
+            <h3 data-count="18" data-suffix="+">0</h3>
+            <span>Luxury Platters</span>
+          </div>
+          <div class="stat">
+            <h3 data-count="120">0</h3>
+            <span>Seats</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About / Features -->
+  <section id="about">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="hero-badge">About Us</p>
+          <h2 class="section-title">Crafted for connoisseurs.</h2>
+        </div>
+        <p class="section-sub">
+          A refined sanctuary for mandi enthusiasts. We blend traditional slow-cooking with
+          contemporary luxury, delivering signature aromas and silky textures in a modern setting.
+        </p>
+      </div>
+      <div class="glass-grid" id="features">
+        <div class="glass-card reveal">
+          <div class="icon-wrap">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3c2 3 3 5 3 7a3 3 0 1 1-6 0c0-2 1-4 3-7Z"/>
+              <path d="M9 14c0 2 1.5 4 3 5 1.5-1 3-3 3-5"/>
+            </svg>
+          </div>
+          <h4>Slow-Roast Mastery</h4>
+          <p>12-hour marination, premium coal roasting, and saffron basmati perfection.</p>
+        </div>
+        <div class="glass-card reveal">
+          <div class="icon-wrap">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 11h14a2 2 0 0 1 2 2v4H3v-4a2 2 0 0 1 2-2Z"/>
+              <path d="M7 7h10a2 2 0 0 1 2 2v2H5V9a2 2 0 0 1 2-2Z"/>
+            </svg>
+          </div>
+          <h4>Majlis Dining</h4>
+          <p>Private lounge suites with ambient lighting, custom playlists, and dedicated hosts.</p>
+        </div>
+        <div class="glass-card reveal">
+          <div class="icon-wrap">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 10a4 4 0 0 1 8 0"/>
+              <path d="M7 10h10v6a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-6Z"/>
+              <path d="M9 14h6"/>
+            </svg>
+          </div>
+          <h4>Chef Curations</h4>
+          <p>Seasonal mandi flights, pairing rituals, and artisan mezze complements.</p>
+        </div>
+        <div class="glass-card reveal">
+          <div class="icon-wrap">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 5a4 4 0 0 0-4 4v2l-2 2h12l-2-2V9a4 4 0 0 0-4-4Z"/>
+              <path d="M10 17a2 2 0 0 0 4 0"/>
+            </svg>
+          </div>
+          <h4>Luxury Service</h4>
+          <p>Concierge bookings, valet, and personalized celebrations for every occasion.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services / Pricing -->
+  <section id="pricing">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="hero-badge">Signature Menus</p>
+          <h2 class="section-title">Choose your mandi ritual.</h2>
+        </div>
+        <p class="section-sub">
+          From intimate dinners to grand feasts, select a curated experience designed for flavor explorers.
+        </p>
+      </div>
+      <div class="pricing">
+        <div class="price-card reveal">
+          <div class="icon-wrap">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 13c3 3 13 3 16 0"/>
+              <path d="M7 13v2a5 5 0 0 0 10 0v-2"/>
+              <path d="M4 9h16"/>
+            </svg>
+          </div>
+          <h3>Classic Lounge</h3>
+          <p class="price">INR 1,499</p>
+          <ul>
+            <li>Signature chicken mandi platter</li>
+            <li>Cold mezze + saffron tea</li>
+            <li>Curated music ambience</li>
+          </ul>
+          <a class="btn btn-ghost" href="#contact">Reserve</a>
+        </div>
+        <div class="price-card featured reveal">
+          <div class="icon-wrap">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 9l4 3 4-5 4 5 4-3v8H4z"/>
+              <path d="M4 17h16"/>
+            </svg>
+          </div>
+          <h3>Royal Majlis</h3>
+          <p class="price">INR 3,499</p>
+          <ul>
+            <li>Premium lamb mandi feast</li>
+            <li>Majlis seating for four</li>
+            <li>Chef live finishing</li>
+          </ul>
+          <a class="btn btn-primary" href="#contact">Book Majlis</a>
+        </div>
+        <div class="price-card reveal">
+          <div class="icon-wrap">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3l1.8 4.2 4.6.4-3.5 3 1.1 4.5-4-2.4-4 2.4 1.1-4.5-3.5-3 4.6-.4L12 3Z"/>
+              <path d="M5 19h14"/>
+            </svg>
+          </div>
+          <h3>Celebration Grand</h3>
+          <p class="price">INR 5,999</p>
+          <ul>
+            <li>Family platters + desserts</li>
+            <li>Dedicated host &amp; lounge</li>
+            <li>Custom aroma ritual</li>
+          </ul>
+          <a class="btn btn-ghost" href="#contact">Plan Event</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="hero-badge">Testimonials</p>
+          <h2 class="section-title">Loved by mandi aficionados.</h2>
+        </div>
+        <p class="section-sub">The city's most devoted mandi lovers share their elevated experiences.</p>
+      </div>
+      <div class="testimonials">
+        <div class="quote reveal">
+          <div class="icon-wrap">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 10a3 3 0 0 0-3 3v2h5v-2a1 1 0 0 1 1-1h1v-2H7Z"/>
+              <path d="M15 10a3 3 0 0 0-3 3v2h5v-2a1 1 0 0 1 1-1h1v-2h-3Z"/>
+            </svg>
+          </div>
+          <p>"Every bite felt curated. The lamb was smoky, tender, and the lounge ambience is unmatched."</p>
+          <span>- Aisha N.</span>
+        </div>
+        <div class="quote reveal">
+          <div class="icon-wrap">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 10a3 3 0 0 0-3 3v2h5v-2a1 1 0 0 1 1-1h1v-2H7Z"/>
+              <path d="M15 10a3 3 0 0 0-3 3v2h5v-2a1 1 0 0 1 1-1h1v-2h-3Z"/>
+            </svg>
+          </div>
+          <p>"A premium experience that keeps the soul of mandi intact. Perfect for celebrations."</p>
+          <span>- Rohit V.</span>
+        </div>
+        <div class="quote reveal">
+          <div class="icon-wrap">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 10a3 3 0 0 0-3 3v2h5v-2a1 1 0 0 1 1-1h1v-2H7Z"/>
+              <path d="M15 10a3 3 0 0 0-3 3v2h5v-2a1 1 0 0 1 1-1h1v-2h-3Z"/>
+            </svg>
+          </div>
+          <p>"The majlis seats, the tea ritual, the plating - it feels like a luxury retreat."</p>
+          <span>- Sara K.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contact">
+    <div class="container">
+      <div class="cta reveal">
+        <h2>Reserve your table at Capital Mandi House.</h2>
+        <p>Experience the capital's most luxurious mandi lounge. Limited seats nightly.</p>
+        <div class="hero-actions" style="justify-content:center;">
+          <a class="btn btn-primary" href="tel:+91111222333"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h4l1 3-2 1a9 9 0 0 0 6 6l1-2 3 1v4c-6 1-12-5-13-13Z"/></svg>Call to Book</a>
+          <a class="btn btn-ghost" href="mailto:hello@capitalmandihouse.com"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>Request Concierge</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <h4>Capital Mandi House</h4>
+        <p>Luxury mandi dining lounge in the heart of the capital.</p>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <p class="icon-row"><svg class="icon muted-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6-6 6-11a6 6 0 0 0-12 0c0 5 6 11 6 11Z"/><circle cx="12" cy="10" r="2"/></svg>Block A, Central Avenue</p>
+        <p class="icon-row"><svg class="icon muted-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v5l3 2"/></svg>Open: 12 PM - 12 AM</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p class="icon-row"><svg class="icon muted-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h4l1 3-2 1a9 9 0 0 0 6 6l1-2 3 1v4c-6 1-12-5-13-13Z"/></svg>+91 111 222 333</p>
+        <p class="icon-row"><svg class="icon muted-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg>hello@capitalmandihouse.com</p>
+      </div>
+      <div>
+        <h4>Social</h4>
+        <p class="icon-row"><svg class="icon muted-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18"/><path d="M12 3a15 15 0 0 0 0 18"/></svg>Instagram / X / Facebook</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+    });
+
+    document.querySelectorAll("a[href^='#']").forEach((anchor) => {
+      anchor.addEventListener("click", (e) => {
+        const target = document.querySelector(anchor.getAttribute("href"));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: "smooth" });
+          navLinks.classList.remove("open");
+        }
+      });
+    });
+
+    const reveals = document.querySelectorAll(".reveal");
+    const revealOnScroll = () => {
+      const windowHeight = window.innerHeight;
+      reveals.forEach((el) => {
+        const elementTop = el.getBoundingClientRect().top;
+        if (elementTop < windowHeight - 80) {
+          el.classList.add("active");
+        }
+      });
+    };
+
+    const counters = document.querySelectorAll("[data-count]");
+    const animateCount = (el) => {
+      if (el.dataset.animated === "true") return;
+      el.dataset.animated = "true";
+      const target = parseFloat(el.dataset.count);
+      const decimals = parseInt(el.dataset.decimals || "0", 10);
+      const suffix = el.dataset.suffix || "";
+      const duration = 1200;
+      const start = performance.now();
+
+      const tick = (now) => {
+        const progress = Math.min((now - start) / duration, 1);
+        const value = target * progress;
+        el.textContent = value.toFixed(decimals) + suffix;
+        if (progress < 1) requestAnimationFrame(tick);
+      };
+
+      requestAnimationFrame(tick);
+    };
+
+    window.addEventListener("load", () => {
+      counters.forEach((el) => animateCount(el));
+    });
+
+    window.addEventListener("scroll", revealOnScroll);
+    revealOnScroll();
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
